@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Eres mi Fer?</title>
+  <style>
+    body {
+      background-color: black;
+      color: #ff4d4d;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #ff4d4d;
+      text-shadow: 0 0 10px #ff0000, 0 0 20px #ff4d4d;
+      margin-bottom: 2rem;
+      transition: opacity 1s ease-in-out;
+    }
+
+    button {
+      background: transparent;
+      border: 2px solid #ff4d4d;
+      color: #ff4d4d;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      text-shadow: 0 0 5px #ff0000;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #ff4d4d;
+      color: black;
+      box-shadow: 0 0 15px #ff0000;
+    }
+
+    #mensaje, #corazon, #texto-final {
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    #corazon {
+      font-size: 14px;
+      color: #ff4d4d;
+      margin-top: 20px;
+      text-shadow: 0 0 5px #ff0000;
+      white-space: pre;
+      font-family: 'Courier New', monospace;
+      line-height: 1.1;
+    }
+
+    /* 💖 animación de “latido” */
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    #corazon.palpita {
+      animation: latido 1s infinite;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="pregunta">¿Eres mi Fer?</h1>
+  <div id="botones">
+    <button id="si">Sí</button>
+    <button id="no">No</button>
+  </div>
+  <div id="mensaje"></div>
+  <pre id="corazon"></pre>
+  <div id="texto-final"></div>
+
+  <script>
+    const pregunta = document.getElementById("pregunta");
+    const botones = document.getElementById("botones");
+    const mensaje = document.getElementById("mensaje");
+    const corazon = document.getElementById("corazon");
+    const textoFinal = document.getElementById("texto-final");
+
+    const pattern = `
+FerFerFerFe           rFerFerFerF
+erFerFerFerFerFerF   erFerFerFerFerFerF
+erFerFerFerFerFerFerFer FerFerFerFerFerFerFerFe
+rFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerF
+erFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFer
+erFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFe
+FerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerF
+rFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerF
+rFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerFe
+ erFerFerFerFerFerFerFerFerFerFerFerFerFerFerFerF
+  rFerFerFerFerFerFerFerFerFerFerFerFerFerFerFe
+   erFerFerFerFerFerFerFerFerFerFerFerFerFe
+  rFerFerFerFerFerFerFerFerFerFerFerFe
+   erFerFerFerFerFerFerFerFerFerFe
+    rFerFerFerFerFerFerFerFerF
+     erFerFerFerFerFerFerFe
+     rFerFerFerFerFer
+   FerFerFer
+  Fer
+    `;
+
+    document.getElementById("no").addEventListener("click", () => {
+      pregunta.style.display = "none";
+      botones.style.display = "none";
+      mensaje.innerHTML = "Si no eres mi mujer, ¡fuera de aquí!";
+      mensaje.style.opacity = 1;
+    });
+
+    document.getElementById("si").addEventListener("click", async () => {
+      pregunta.style.display = "none";
+      botones.style.display = "none";
+      mensaje.style.opacity = 1;
+      mensaje.innerHTML = "Hola, mi amor 💖";
+      await new Promise(r => setTimeout(r, 2000));
+      mensaje.innerHTML = "Te tengo una sorpresa...";
+      await new Promise(r => setTimeout(r, 2000));
+      mensaje.style.opacity = 0;
+      await new Promise(r => setTimeout(r, 1000));
+
+      // Mostrar corazón con animación
+      corazon.style.opacity = 1;
+      const lineas = pattern.trim().split("\n");
+      for (let i = 0; i < lineas.length; i++) {
+        corazon.textContent += lineas[i] + "\n";
+        await new Promise(r => setTimeout(r, 200));
+      }
+
+      corazon.classList.add("palpita");
+
+      await new Promise(r => setTimeout(r, 1000));
+      textoFinal.innerHTML = "Te amo, Fer ❤️";
+      textoFinal.style.opacity = 1;
+    });
+  </script>
+</body>
+</html> 
